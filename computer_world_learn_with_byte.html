@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A fun, interactive introduction to computer science for young learners.">
+<title>Computer World | Learn with Byte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #202344;
+    --purple: #7567e9;
+    --purple-dark: #5f51d8;
+    --cyan: #59c9e8;
+    --yellow: #ffcf59;
+    --green: #38b87c;
+    --pink: #f0627f;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+  body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink);
+    background: #fbfbff;
+    line-height: 1.6;
+  }
+  /* Lock outer viewport ONLY when inside a module's digital book */
+  body.book-mode {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* =========================================================
+     EXACT ORIGINAL HEADER & HOMEPAGE LAYOUT
+     ========================================================= */
+  .site-header {
+    height: 76px;
+    padding: 0 max(5vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffffed;
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid #edf0fa;
+  }
+  .brand {
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #25284e;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  .brand-icon {
+    display: inline-grid;
+    place-items: center;
+    background: #7566e9;
+    color: #fff;
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    margin-right: 7px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .nav-links a {
+    color: #4c5070;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.92rem;
+    transition: color 0.18s;
+  }
+  .nav-links a:hover { color: var(--purple); }
+  .menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 1.5rem;
+    color: #25284e;
+    cursor: pointer;
+  }
+
+  .section-wrap { width: min(1120px, 90%); margin: auto; }
+  .hero {
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    align-items: center;
+    gap: 30px;
+    padding: 40px 0 50px;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+    color: #7769e9;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin: 18px 0;
+    color: #24264c;
+  }
+  .hero h1 span, .section-heading h2 span { color: #7668e8; }
+  .hero-copy > p {
+    font-size: 1.08rem;
+    color: #656985;
+    max-width: 540px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin-top: 27px;
+  }
+  .primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #7567e9;
+    color: #fff;
+    border: 0;
+    border-radius: 13px;
+    padding: 14px 21px;
+    text-decoration: none;
+    font: 900 0.96rem 'Nunito', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 9px 20px #7567e933;
+    transition: 0.2s;
+  }
+  .primary-button:hover:not(:disabled) {
+    background: #6254d3;
+    transform: translateY(-2px);
+  }
+  .primary-button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .hero-note {
+    margin-top: 24px;
+    color: #777b98;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+  .hero-note span { margin-right: 7px; }
+
+  /* Hero Byte Robot Stage */
+  .hero-art {
+    height: 460px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 42% 58% 54% 46% / 47% 42% 58% 53%;
+    background: radial-gradient(circle at 48% 42%, #fff 0, #f0efff 43%, #e3f6ff 100%);
+  }
+  .orbit {
+    position: absolute;
+    border: 1px dashed #aaa2f1;
+    border-radius: 50%;
+    width: 340px;
+    height: 340px;
+    transform: rotate(-25deg);
+    pointer-events: none;
+  }
+  .orbit-two {
+    width: 410px;
+    height: 240px;
+    transform: rotate(35deg);
+    border-color: #a5ddeb;
+  }
+  .robot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    will-change: transform;
+  }
+  .antenna {
+    height: 34px;
+    width: 5px;
+    background: #7567e9;
+    position: relative;
+    border-radius: 5px;
+    transform-origin: bottom center;
+  }
+  .antenna i {
+    position: absolute;
+    top: -9px;
+    left: -5px;
+    width: 15px;
+    height: 15px;
+    background: #ffcf59;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #ffcf5933;
+  }
+  .robot-head {
+    width: 180px;
+    height: 145px;
+    background: linear-gradient(145deg, #fff, #dceaff);
+    border: 7px solid #6f69d9;
+    border-radius: 48px;
+    position: relative;
+    box-shadow: inset -9px -9px 0 #c6d6f5, 0 16px 30px #5e65ae30;
+  }
+  .robot-face {
+    position: absolute;
+    inset: 27px 24px 25px;
+    background: #29345f;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 27px;
+  }
+  .eye {
+    width: 13px;
+    height: 18px;
+    background: #7af1ed;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #7af1ed;
+    transition: height 0.12s;
+  }
+  .smile {
+    position: absolute;
+    width: 29px;
+    height: 12px;
+    border-bottom: 3px solid #ffcf59;
+    border-radius: 50%;
+    bottom: 18px;
+    transition: 0.2s;
+  }
+  .robot.happy .smile {
+    width: 34px;
+    height: 17px;
+    border: 0;
+    background: #ffcf59;
+    border-radius: 0 0 30px 30px;
+  }
+  .robot.blink .eye,
+  .corner-byte-btn.blink .eye { transform: scaleY(0.1) !important; }
+  .robot.dance { animation: dance 0.5s ease-in-out 6; }
+  .robot.sleep .eye { height: 3px; border-radius: 3px; box-shadow: none; }
+  .robot.sleep .antenna i { background: #aab; box-shadow: none; }
+  .ear {
+    position: absolute;
+    width: 16px;
+    height: 36px;
+    background: #8b84f2;
+    top: 48px;
+    border-radius: 8px;
+  }
+  .ear-left { left: -18px; }
+  .ear-right { right: -18px; }
+  .robot-body {
+    position: relative;
+    width: 135px;
+    height: 105px;
+    margin-top: 12px;
+    border-radius: 32px;
+    background: linear-gradient(145deg, #a6a1ff, #6e6bd7);
+    border: 5px solid #5c5dc0;
+    display: grid;
+    place-items: center;
+    box-shadow: inset -8px -8px 0 #595bb7;
+  }
+  .robot-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: #fff;
+    color: #7567e9;
+    display: grid;
+    place-items: center;
+    font-size: 1.7rem;
+    font-weight: 900;
+  }
+  .robot-arm {
+    position: absolute;
+    width: 24px;
+    height: 68px;
+    background: #b8c9f4;
+    border: 4px solid #6f69d9;
+    border-radius: 15px;
+    top: 14px;
+  }
+  .arm-left { left: -27px; transform: rotate(20deg); }
+  .arm-right { right: -27px; transform: rotate(-20deg); transform-origin: top center; }
+  .robot.wave .arm-right { animation: wave 0.55s ease-in-out 3; }
+  .robot-legs { display: flex; gap: 27px; }
+  .robot-legs i {
+    height: 29px;
+    width: 24px;
+    background: #8a84e9;
+    border-radius: 0 0 10px 10px;
+  }
+  .hello-bubble {
+    position: absolute;
+    z-index: 4;
+    top: 36px;
+    right: 3%;
+    max-width: 215px;
+    background: #fff;
+    padding: 12px 16px;
+    border-radius: 17px 17px 3px 17px;
+    font-weight: 900;
+    color: #55518f;
+    box-shadow: 0 8px 24px #434c8a1c;
+    transform: rotate(3deg);
+    font-size: 0.88rem;
+    line-height: 1.38;
+  }
+  .float-chip {
+    position: absolute;
+    z-index: 3;
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(72, 78, 130, 0.16);
+    font-weight: 900;
+    color: #7164db;
+    pointer-events: none;
+  }
+  .chip-one { left: 8%; top: 24%; transform: rotate(-9deg); }
+  .chip-two { right: 10%; bottom: 24%; font-size: 1.4rem; }
+  .art-platform {
+    position: absolute;
+    bottom: 48px;
+    width: 230px;
+    height: 22px;
+    background: #c8c9ef;
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+  .byte-actions {
+    position: absolute;
+    bottom: 14px;
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+  }
+  .byte-actions button {
+    border: 0;
+    background: #fff;
+    color: #5b4fd6;
+    font: 900 0.78rem 'Nunito', sans-serif;
+    padding: 8px 13px;
+    border-radius: 20px;
+    box-shadow: 0 6px 14px #4a50903a;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .byte-actions button:hover {
+    transform: translateY(-3px);
+    background: #7567e9;
+    color: #fff;
+  }
+  @keyframes wave {
+    0%, 100% { transform: rotate(-20deg); }
+    35%, 70% { transform: rotate(-105deg); }
+  }
+  @keyframes dance {
+    0%, 100% { rotate: 0deg; translate: 0 0; }
+    25% { rotate: -9deg; translate: -8px -10px; }
+    75% { rotate: 9deg; translate: 8px -10px; }
+  }
+
+  /* Intro Strip */
+  .intro-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 25px 28px;
+    background: #f7f7ff;
+    border: 1px solid #eeedff;
+    border-radius: 22px;
+    margin-bottom: 85px;
+  }
+  .intro-strip > div { display: flex; gap: 14px; align-items: center; }
+  .strip-icon { font-size: 1.8rem; }
+  .intro-strip strong { font-size: 0.95rem; }
+  .intro-strip p { margin: 1px 0; color: #747894; font-size: 0.83rem; }
+
+  /* =========================================================
+     4 MODULE BOOK CARDS (Animated Artwork + Title + Open Book)
+     ========================================================= */
+  .modules-section { padding-bottom: 95px; }
+  .section-heading {
+    text-align: center;
+    max-width: 730px;
+    margin: 0 auto 38px;
+  }
+  .section-heading h2 { font-size: 2.5rem; line-height: 1.15; margin: 10px 0; }
+  .section-heading p { color: #737793; }
+
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .module-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    color: #252747;
+    padding: 20px 18px 20px 24px;
+    border: 0;
+    border-radius: 10px 22px 22px 10px;
+    min-height: 290px;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s;
+    overflow: hidden;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow:
+      inset 9px 0 0 rgba(36, 40, 88, 0.08),
+      3px 3px 0 #ffffff,
+      5px 5px 0 #e4e5f7,
+      0 14px 28px rgba(42, 48, 96, 0.08);
+  }
+  .module-card:hover {
+    transform: translateY(-7px) rotate(-0.6deg);
+    box-shadow:
+      inset 9px 0 0 rgba(36, 40, 88, 0.12),
+      4px 4px 0 #ffffff,
+      7px 7px 0 #dcdef4,
+      0 22px 36px rgba(42, 48, 96, 0.15);
+  }
+  .module-card:focus-visible,
+  .primary-button:focus-visible,
+  .page-button:focus-visible {
+    outline: 3px solid #6b60dc;
+    outline-offset: 3px;
+  }
+  .card-blue { background: linear-gradient(155deg, #eaf5ff 0%, #d7ecff 100%); }
+  .card-purple { background: linear-gradient(155deg, #f0edff 0%, #e3ddff 100%); }
+  .card-yellow { background: linear-gradient(155deg, #fff6dc 0%, #ffecb8 100%); }
+  .card-pink { background: linear-gradient(155deg, #fff0f4 0%, #ffdde7 100%); }
+
+  .module-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .module-number {
+    font-size: 0.74rem;
+    font-weight: 900;
+    color: #666a8c;
+    letter-spacing: 1.2px;
+  }
+  .book-dots { display: inline-flex; gap: 4px; }
+  .book-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(40, 44, 92, 0.24);
+  }
+
+  .module-art-box {
+    width: 100%;
+    height: 145px;
+    margin: 14px 0;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid rgba(255, 255, 255, 0.96);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .module-art-box svg {
+    width: 88%;
+    height: 88%;
+    overflow: visible;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .module-card:hover .module-art-box svg { transform: scale(1.07); }
+
+  .module-card h3 {
+    font-size: 1.12rem;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: #22254c;
+  }
+  .card-link {
+    font-size: 0.84rem;
+    font-weight: 900;
+    color: #6759d8;
+  }
+
+  /* Custom SVG Cover Animations */
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes spinGear {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinGearRev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes waveBar {
+    0%, 100% { transform: scaleY(0.45); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes blinkCursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  .anim-float { animation: floatSlow 3.2s ease-in-out infinite; }
+  .anim-float-delay { animation: floatSlow 3.2s ease-in-out 1.2s infinite; }
+  .anim-pulse { transform-origin: center; animation: pulseGlow 2.6s ease-in-out infinite; }
+  .anim-spin { transform-box: fill-box; transform-origin: center; animation: spinGear 9s linear infinite; }
+  .anim-spin-rev { transform-box: fill-box; transform-origin: center; animation: spinGearRev 7s linear infinite; }
+  .anim-cursor { animation: blinkCursor 1s infinite; }
+  .anim-wave-1 { transform-box: fill-box; transform-origin: bottom; animation: waveBar 1.1s ease-in-out infinite; }
+  .anim-wave-2 { transform-box: fill-box; transform-origin: bottom; animation: waveBar 1.1s ease-in-out 0.25s infinite; }
+  .anim-wave-3 { transform-box: fill-box; transform-origin: bottom; animation: waveBar 1.1s ease-in-out 0.5s infinite; }
+
+  footer {
+    background: #25294e;
+    color: #c9cbe0;
+    text-align: center;
+    padding: 35px 20px;
+  }
+  footer .brand { color: #fff; }
+  footer p { margin: 8px 0 3px; }
+  footer small { color: #9da2c5; }
+
+  /* =========================================================
+     SINGLE-SCREEN DIGITAL BOOK READER (100dvh, Fixed Viewport)
+     Left Sidebar (Contents) + Right Full-Space 3D Flipping Book
+     ========================================================= */
+  .reader-section {
+    height: 100dvh;
+    width: 100%;
+    padding: 18px max(2.2vw, 18px);
+    background: linear-gradient(145deg, #f4f5ff 0%, #ebf7ff 100%);
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 22px;
+    overflow: hidden;
+    animation: fadeReader 0.28s ease;
+  }
+  .reader-section[hidden] { display: none !important; }
+  @keyframes fadeReader {
+    from { opacity: 0; transform: scale(0.99); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Left Fixed Sidebar: Table of Contents */
+  .toc {
+    background: #ffffff;
+    border: 1px solid #e6e8f9;
+    border-radius: 22px;
+    padding: 18px 15px;
+    box-shadow: 0 14px 34px rgba(42, 48, 96, 0.08);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .back-button, .page-button {
+    border: 1.5px solid #d9dcf2;
+    background: #fff;
+    color: #4c5178;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font: 900 0.88rem 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .back-button:hover:not(:disabled),
+  .page-button:hover:not(:disabled) {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: #faf9ff;
+  }
+  .page-button:disabled { opacity: 0.38; cursor: not-allowed; }
+
+  .toc .back-button {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 14px;
+    flex: none;
+  }
+  .toc-badge {
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: var(--purple);
+  }
+  .toc h4 {
+    margin: 3px 0 10px;
+    font-size: 1.12rem;
+    color: #262a54;
+    line-height: 1.25;
+  }
+  .toc-prog-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #6f7494;
+    margin-bottom: 6px;
+  }
+  .toc .progress {
+    height: 8px;
+    background: #e8e9f6;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    flex: none;
+  }
+  .toc .progress i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #7567e9, #59c9e8);
+    transition: width 0.45s ease;
+  }
+  .toc-label {
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    color: #8489a8;
+    text-transform: uppercase;
+    margin: 0 4px 8px;
+    flex: none;
+  }
+  .toc .list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-right: 3px;
+  }
+  .toc .list::-webkit-scrollbar,
+  .page-content::-webkit-scrollbar { width: 6px; }
+  .toc .list::-webkit-scrollbar-thumb,
+  .page-content::-webkit-scrollbar-thumb { background: #d6d8f0; border-radius: 999px; }
+
+  .toc .list button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: none;
+    padding: 9px 10px;
+    border-radius: 12px;
+    font: 800 0.85rem 'Nunito', sans-serif;
+    color: #555a7e;
+    cursor: pointer;
+    line-height: 1.3;
+    flex: none;
+    transition: 0.16s;
+  }
+  .toc .list button:hover { background: #f5f5ff; }
+  .toc .list button.active { background: #efedff; color: #4f41c9; }
+  .toc .list button.quiz-toc {
+    margin-top: 6px;
+    border-top: 1px dashed #e2e4f6;
+    padding-top: 12px;
+  }
+  .toc .n {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #e6e7f5;
+    display: grid;
+    place-items: center;
+    font-size: 0.73rem;
+    font-weight: 900;
+    flex: none;
+  }
+  .toc .list button.active .n { background: #7567e9; color: #fff; }
+  .toc .list button.done .n { background: #4cc38a; color: #fff; }
+
+  /* Right Full-Space 3D Book Stage */
+  .reader-main {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    gap: 12px;
+  }
+  .book-shell {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    perspective: 2400px;
+    display: flex;
+  }
+  .book-page {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 8px 22px 22px 8px;
+    padding: clamp(22px, 3.2vh, 36px) clamp(24px, 4vw, 54px) 52px;
+    box-shadow:
+      1px 1px 0 #e1e0f5,
+      3px 3px 0 #fff,
+      4px 4px 0 #dedcf3,
+      6px 6px 0 #fff,
+      7px 7px 0 #d9d7f0,
+      0 24px 48px #353b6724;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .book-page::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 44px;
+    background: linear-gradient(90deg, #d9d8f099, #fff0);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .book-spine {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    background: linear-gradient(90deg, #9f9bd8, #e6e5fa);
+    border-radius: 8px 0 0 8px;
+  }
+  .page-turn-shade {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 35px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #f0f0fb88);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Realistic 3D Page Turning Leaves (Triggered by Next, Prev, Sidebar & Dots) */
+  .leaf {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+    margin: 0;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+  }
+  .leaf.flip-next {
+    transform-origin: left center;
+    animation: flipN 0.7s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+  }
+  .leaf.flip-prev {
+    transform-origin: right center;
+    animation: flipP 0.65s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+  }
+  .leaf::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0000 0%, #3a3f7a24 80%, #262b5c38 100%);
+    border-radius: inherit;
+  }
+  @keyframes flipN {
+    0% { transform: rotateY(0deg); }
+    40% { transform: rotateY(-65deg) skewY(-1.5deg); box-shadow: -24px 12px 42px #2a2f6033; }
+    75% { opacity: 0.92; }
+    100% { transform: rotateY(-174deg); opacity: 0; box-shadow: -40px 0 50px #2a2f6040; }
+  }
+  @keyframes flipP {
+    0% { transform: rotateY(0deg); }
+    40% { transform: rotateY(65deg) skewY(1.5deg); box-shadow: 24px 12px 42px #2a2f6033; }
+    75% { opacity: 0.92; }
+    100% { transform: rotateY(174deg); opacity: 0; box-shadow: 40px 0 50px #2a2f6040; }
+  }
+
+  .page-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #edf0f7;
+    padding-bottom: 12px;
+    color: #7770d9;
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+    flex: none;
+  }
+  .page-top span:last-child { font-size: 1.7rem; letter-spacing: 0; }
+
+  .page-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .page-content h3 {
+    font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+    color: #292d55;
+    margin: 10px 0 10px;
+    line-height: 1.2;
+    position: relative;
+    padding-bottom: 12px;
+  }
+  .page-content h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 54px;
+    height: 4px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #7567e9, #59c9e8);
+  }
+  .page-content p {
+    font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+    line-height: 1.72;
+    max-width: 70ch;
+    color: #4f5575;
+    margin: 8px 0;
+  }
+  .page-content b { color: #33376a; }
+  .page-content .definition {
+    background: linear-gradient(135deg, #f1f0ff, #eaf6ff);
+    border-left: 4px solid #7b70e8;
+    padding: 15px 20px;
+    border-radius: 12px;
+    color: #464a70;
+    font-weight: 800;
+    font-size: clamp(0.95rem, 1.15vw, 1.04rem);
+    margin: 12px 0;
+  }
+  .page-content .definition::before {
+    content: "KEY IDEA";
+    display: block;
+    font-size: 0.67rem;
+    letter-spacing: 1.6px;
+    color: #7668e8;
+    margin-bottom: 3px;
+  }
+  .page-content .example-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+    margin: 12px 0;
+  }
+  .example-tile {
+    background: #f7f8ff;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 0.94rem;
+    line-height: 1.48;
+    color: #5b6082;
+    transition: 0.2s;
+    border: 1px solid #eceefa;
+  }
+  .example-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px #353b6715;
+    background: #fff;
+  }
+  .example-tile span { font-size: 1.7rem; display: block; margin-bottom: 4px; }
+  .example-tile b { display: block; color: #34385f; font-size: 1.02rem; margin-bottom: 2px; }
+  .page-content ul { list-style: none; padding: 0; margin: 10px 0; }
+  .page-content li {
+    position: relative;
+    padding: 10px 14px 10px 44px;
+    margin-bottom: 8px;
+    background: #f7f8ff;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    line-height: 1.52;
+    color: #454a70;
+  }
+  .page-content li::before {
+    content: "✓";
+    position: absolute;
+    left: 13px;
+    top: 10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #7567e9;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 900;
+  }
+  .page-content .remember-box {
+    background: #fff7df;
+    border: 1px solid #ffebaf;
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #6b5c35;
+    font-size: 0.95rem;
+    margin-top: 10px;
+  }
+  .page-bottom {
+    position: absolute;
+    bottom: 16px;
+    left: clamp(24px, 4vw, 54px);
+    right: clamp(24px, 4vw, 54px);
+    display: flex;
+    justify-content: space-between;
+    color: #a0a4ba;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  /* Integrated Module Quiz Inside the Book's Final Page */
+  .qz-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #7668e8;
+    letter-spacing: 0.8px;
+  }
+  .qz-bar {
+    height: 9px;
+    background: #ecedf8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 9px 0 18px;
+  }
+  .qz-bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #7567e9, #59c9e8);
+    border-radius: 10px;
+    transition: width 0.4s;
+  }
+  .qz-q {
+    font-size: clamp(1.22rem, 1.85vw, 1.52rem);
+    line-height: 1.3;
+    margin: 0 0 16px;
+    color: #25284e;
+  }
+  .qz-opts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+  .qz-opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    font: 800 0.96rem 'Nunito', sans-serif;
+    color: #3c4066;
+    background: #fff;
+    border: 2px solid #e4e6f5;
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .qz-opt span {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #f1f0ff;
+    color: #6a5ddc;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    flex: none;
+  }
+  .qz-opt:not(:disabled):hover {
+    border-color: #7567e9;
+    transform: translateY(-2px);
+    background: #faf9ff;
+  }
+  .qz-opt:disabled { cursor: default; }
+  .qz-opt.ok { border-color: #35b57a; background: #eafaf2; }
+  .qz-opt.ok span { background: #35b57a; color: #fff; }
+  .qz-opt.no { border-color: #f0627f; background: #fff1f4; }
+  .qz-opt.no span { background: #f0627f; color: #fff; }
+  .qz-fb {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 13px;
+    line-height: 1.5;
+    font-weight: 700;
+    font-size: 0.92rem;
+    animation: pop 0.28s;
+  }
+  .qz-fb.ok { background: #eafaf2; color: #1f6d49; }
+  .qz-fb.no { background: #fff7df; color: #6b5c35; }
+  .qz-actions {
+    display: flex;
+    gap: 11px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+  .qz-result { text-align: center; animation: pop 0.35s; }
+  .ring {
+    --p: 0;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(#7567e9 calc(var(--p) * 1%), #ecedf8 0);
+  }
+  .ring b {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.55rem;
+    color: #292d55;
+  }
+  .qz-result h3 { font-size: 1.4rem; margin: 4px 0 8px; padding-bottom: 0; }
+  .qz-result h3::after { display: none; }
+  .qz-review {
+    text-align: left;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .qz-review > div {
+    display: flex;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+  }
+  .qz-review .ok { background: #eafaf2; }
+  .qz-review .no { background: #fff1f4; }
+  .qz-review span { font-weight: 900; }
+  .qz-review .ok span { color: #35b57a; }
+  .qz-review .no span { color: #f0627f; }
+  .qz-review small { display: block; color: #6b708d; }
+  .qz-result .qz-actions { justify-content: center; }
+
+  /* Bottom Book Controls & Interactive Flipping Dots */
+  .reader-controls {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #ffffff;
+    border: 1px solid #e6e8f9;
+    padding: 10px 18px;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(42, 48, 96, 0.06);
+  }
+  .page-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .page-dot {
+    height: 11px;
+    width: 11px;
+    border: 0;
+    border-radius: 999px;
+    background: #c9c9e5;
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.25s ease, background 0.25s ease, transform 0.18s ease;
+  }
+  .page-dot:hover { transform: scale(1.25); background: #9b91ee; }
+  .page-dot.active { width: 28px; background: #7567e9; }
+  .page-dot.quiz-dot { background: #ffd166; }
+  .page-dot.quiz-dot.active { width: 28px; background: #f59e0b; }
+
+  /* =========================================================
+     READER TOP BAR & TOP-RIGHT BYTE COMPANION (No Overlap)
+     ========================================================= */
+  .reader-topbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid #e6e8f9;
+    padding: 9px 16px;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(42, 48, 96, 0.06);
+    position: relative;
+    z-index: 20;
+  }
+  .reader-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .reader-mod-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f0ff;
+    color: #5b4dd6;
+    font-weight: 900;
+    font-size: 0.82rem;
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .reader-page-pill {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #6c7194;
+    background: #f7f8ff;
+    border: 1px solid #e6e8f8;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .top-byte-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+  .top-byte-hint {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #6b7094;
+    background: #f7f8ff;
+    border: 1px solid #e7e9fa;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.18s;
+  }
+  .top-byte-hint:hover {
+    color: var(--purple);
+    border-color: var(--purple);
+    background: #f3f1ff;
+  }
+  .top-byte-btn {
+    width: 48px;
+    height: 42px;
+    border: 3px solid #6f69d9;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fff, #dceaff);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px #5e65ae33;
+    transition: transform 0.2s;
+    padding: 0;
+    margin-top: 6px;
+  }
+  .top-byte-btn:hover { transform: translateY(-2px) scale(1.06); }
+  .top-byte-btn::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: #29345f;
+    border-radius: 10px;
+  }
+  .top-byte-btn .eye {
+    position: relative;
+    z-index: 2;
+    width: 6px;
+    height: 9px;
+  }
+  .top-byte-btn.blink .eye { transform: scaleY(0.1) !important; }
+  .top-byte-btn::after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 7px;
+    background: #7567e9;
+    border-radius: 3px;
+  }
+  .top-antenna-tip {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: #ffcf59;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #ffcf5944;
+    z-index: 2;
+  }
+
+  .top-byte-popover {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(300px, 78vw);
+    background: #ffffff;
+    border: 2px solid #d9d6fa;
+    color: #36396b;
+    font-weight: 800;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    padding: 12px 15px;
+    border-radius: 18px 4px 18px 18px;
+    box-shadow: 0 16px 36px rgba(42, 48, 96, 0.18);
+    z-index: 40;
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    cursor: pointer;
+  }
+  .top-byte-popover::before {
+    content: "🤖 BYTE TIP";
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    color: #7567e9;
+    margin-bottom: 3px;
+  }
+  .top-byte-popover.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  /* =========================================================
+     ELEVATED DIGITAL TEXTBOOK LESSON COMPONENTS
+     ========================================================= */
+  .lesson-hero-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: linear-gradient(135deg, #f3f1ff 0%, #e7f6ff 100%);
+    border: 1.5px solid #e1defc;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin: 10px 0 14px;
+  }
+  .lesson-hero-banner h4 {
+    margin: 0 0 5px;
+    font-size: 1.18rem;
+    color: #252852;
+  }
+  .lesson-hero-banner p {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: #52577a;
+  }
+  .lesson-hero-art {
+    flex: none;
+    width: 96px;
+    height: 82px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1.5px solid #e4e6fa;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 18px rgba(62, 68, 130, 0.08);
+  }
+  .lesson-hero-art svg { width: 76px; height: 64px; }
+
+  .diagram-card {
+    background: #fafaff;
+    border: 1.5px solid #e5e7fa;
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+  .diagram-caption {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #7567e9;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* IPOS 4-Step Pipeline Visual */
+  .ipos-flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .ipos-step {
+    position: relative;
+    background: #ffffff;
+    border: 1.5px solid #e4e6fa;
+    border-radius: 15px;
+    padding: 12px 12px 13px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .ipos-step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(55, 61, 120, 0.1);
+  }
+  .ipos-step .step-num {
+    display: inline-block;
+    font-size: 0.66rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #efedff;
+    color: #6253d8;
+    margin-bottom: 6px;
+  }
+  .ipos-step .step-ico { font-size: 1.75rem; display: block; margin-bottom: 4px; }
+  .ipos-step b { display: block; font-size: 0.96rem; color: #262a54; margin-bottom: 2px; }
+  .ipos-step small { display: block; font-size: 0.8rem; line-height: 1.38; color: #64698a; }
+
+  /* Two-Column Side-by-Side Comparison Split */
+  .compare-split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .compare-box {
+    border-radius: 18px;
+    padding: 16px 18px;
+    border: 1.5px solid transparent;
+  }
+  .compare-box.purple-tint {
+    background: linear-gradient(160deg, #f4f2ff, #ece9ff);
+    border-color: #dcd6ff;
+  }
+  .compare-box.cyan-tint {
+    background: linear-gradient(160deg, #eef9ff, #e0f4ff);
+    border-color: #cbeaff;
+  }
+  .compare-box.amber-tint {
+    background: linear-gradient(160deg, #fff9ea, #fff2cf);
+    border-color: #ffe39e;
+  }
+  .compare-box-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .compare-box-head span {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    box-shadow: 0 4px 10px rgba(42, 48, 96, 0.08);
+  }
+  .compare-box-head b { font-size: 1.05rem; color: #262a54; }
+  .compare-box p { font-size: 0.92rem; line-height: 1.52; margin: 4px 0 8px; color: #4e5375; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill-tag {
+    background: #ffffff;
+    border: 1px solid rgba(90, 95, 150, 0.16);
+    color: #3b3f6b;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* Interactive Mini Flip / Check Cards inside Lessons */
+  .mini-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .mini-check-card {
+    background: #ffffff;
+    border: 1.5px solid #e3e5f8;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+  .mini-check-card .mc-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: #f2f1ff;
+    display: grid;
+    place-items: center;
+    font-size: 1.25rem;
+    flex: none;
+  }
+  .mini-check-card b { display: block; font-size: 0.95rem; color: #272b54; margin-bottom: 2px; }
+  .mini-check-card span { font-size: 0.85rem; line-height: 1.42; color: #5c6184; display: block; }
+
+  /* =========================================================
+     RESPONSIVE BREAKPOINTS
+     ========================================================= */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 45px; }
+    .hero-copy { text-align: center; }
+    .hero-copy > p { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-art { max-width: 550px; width: 100%; margin: auto; height: 410px; }
+    .module-grid { grid-template-columns: repeat(2, 1fr); }
+    .intro-strip { grid-template-columns: 1fr; }
+    .nav-links { gap: 15px; }
+
+    .reader-section {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px;
+    }
+    .toc { height: auto; padding: 10px 12px; }
+    .toc-badge, .toc h4, .toc-prog-row, .toc .progress, .toc-label { display: none; }
+    .toc .list {
+      flex-direction: row;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 2px;
+      margin-top: 0;
+    }
+    .toc .list button { width: auto; white-space: nowrap; padding: 7px 10px; }
+    .toc .list button.quiz-toc {
+      margin-top: 0;
+      border-top: 0;
+      padding-top: 7px;
+      border-left: 1px dashed #dfe1f5;
+      padding-left: 12px;
+    }
+    .ipos-flow { grid-template-columns: repeat(2, 1fr); }
+    .compare-split, .mini-check-grid { grid-template-columns: 1fr; }
+    .qz-opts, .qz-review { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .site-header { height: 66px; }
+    .menu-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 65px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      padding: 20px 6%;
+      box-shadow: 0 12px 20px #3332;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { text-align: center; padding: 7px; }
+    .hero h1 { font-size: 2.55rem; }
+    .hero-art { height: 355px; }
+    .robot { scale: 0.83; }
+    .hello-bubble { top: 22px; right: 2%; font-size: 0.76rem; max-width: 170px; }
+    .section-heading h2 { font-size: 2rem; }
+    .module-grid { grid-template-columns: 1fr; }
+    .reader-topbar { padding: 7px 11px; gap: 8px; }
+    .reader-page-pill, .top-byte-hint { display: none; }
+    .reader-mod-pill { font-size: 0.74rem; padding: 5px 10px; }
+    .book-page { padding: 18px 16px 46px; }
+    .page-content .example-grid, .ipos-flow { grid-template-columns: 1fr; }
+    .lesson-hero-banner { flex-direction: column; align-items: flex-start; }
+    .reader-controls { padding: 8px 12px; gap: 8px; }
+    .page-button, .primary-button { padding: 9px 12px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <a class="brand" href="#home"><span class="brand-icon">✦</span> Computer World</a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#modules">Learning modules</a>
+  </nav>
+</header>
+
+<main id="home-main">
+  <!-- EXACT ORIGINAL HERO SECTION -->
+  <section class="hero section-wrap" id="home">
+    <div class="hero-copy">
+      <span class="eyebrow">CHAPTER 01 · YOUR LEARNING ADVENTURE</span>
+      <h1>Welcome to the wonderful world of <span>computers!</span></h1>
+      <p>Come along with Byte, your friendly robot guide. Explore, discover and learn how computers make everyday life easier.</p>
+      <div class="hero-actions">
+        <a class="primary-button" href="#modules">Explore modules <span>→</span></a>
+      </div>
+      <div class="hero-note"><span>⭐</span> Learn at your own pace · Flip through interactive books</div>
+    </div>
+
+    <div class="hero-art" id="robot-stage" aria-label="Interactive friendly robot guide">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="float-chip chip-one">0101</div>
+      <div class="float-chip chip-two">💡</div>
+      <div class="robot" id="byte-robot">
+        <div class="antenna"><i></i></div>
+        <div class="robot-head">
+          <div class="ear ear-left"></div>
+          <div class="ear ear-right"></div>
+          <div class="robot-face">
+            <span class="eye eye-left"></span>
+            <span class="eye eye-right"></span>
+            <span class="smile"></span>
+          </div>
+        </div>
+        <div class="robot-body">
+          <div class="robot-badge">B</div>
+          <div class="robot-arm arm-left"></div>
+          <div class="robot-arm arm-right"></div>
+        </div>
+        <div class="robot-legs"><i></i><i></i></div>
+      </div>
+      <div class="hello-bubble" id="robot-message">Hi there! I'm Byte. Move your mouse and let's explore! 👋</div>
+      <div class="art-platform"></div>
+      <div class="byte-actions">
+        <button type="button" data-a="fact">💡 Fun fact</button>
+        <button type="button" data-a="dance">🕺 Dance</button>
+        <button type="button" data-a="sleep">😴 Sleep</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXACT ORIGINAL 3-COLUMN INTRO STRIP -->
+  <section class="intro-strip section-wrap">
+    <div><span class="strip-icon">🎯</span><div><strong>Our mission</strong><p>Learn computer basics one fun step at a time.</p></div></div>
+    <div><span class="strip-icon">🧠</span><div><strong>What you'll learn</strong><p>Computer parts, uses, types and software.</p></div></div>
+    <div><span class="strip-icon">🏆</span><div><strong>Your learning journey</strong><p>Choose a module book and turn the pages.</p></div></div>
+  </section>
+
+  <!-- 4-COLUMN MODULE SHELF (Animated SVG Covers + Title + Open Book) -->
+  <section class="section-wrap modules-section" id="modules">
+    <div class="section-heading">
+      <span class="eyebrow">YOUR LEARNING PATH</span>
+      <h2>Choose a module, <span>start exploring</span></h2>
+      <p>Each module opens its own digital book. Select a cover below, flip through the pages and take the quiz.</p>
+    </div>
+
+    <div class="module-grid" id="module-grid">
+      <!-- MODULE 01 -->
+      <button class="module-card card-blue" data-module="0" type="button">
+        <div class="module-top-row">
+          <span class="module-number">MODULE 01</span>
+          <span class="book-dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="module-art-box" aria-hidden="true">
+          <svg viewBox="0 0 220 150" fill="none">
+            <circle cx="110" cy="75" r="56" fill="#d9efff" class="anim-pulse"/>
+            <g class="anim-float">
+              <rect x="48" y="28" width="124" height="78" rx="12" fill="#29345f" stroke="#7567e9" stroke-width="4"/>
+              <rect x="58" y="38" width="104" height="58" rx="6" fill="#eef6ff"/>
+              <rect x="68" y="48" width="44" height="8" rx="4" fill="#7567e9"/>
+              <rect x="68" y="62" width="76" height="7" rx="3.5" fill="#9cc9f5"/>
+              <rect x="68" y="75" width="58" height="7" rx="3.5" fill="#b7d8f8"/>
+              <rect x="130" y="74" width="3" height="10" fill="#7567e9" class="anim-cursor"/>
+              <path d="M96 106h28l6 14H90l6-14z" fill="#8b84f2"/>
+              <rect x="76" y="120" width="68" height="7" rx="3.5" fill="#6f69d9"/>
+            </g>
+            <g class="anim-float-delay">
+              <rect x="22" y="34" width="36" height="22" rx="7" fill="#ffffff" stroke="#c8d6f8" stroke-width="2"/>
+              <text x="40" y="49" text-anchor="middle" fill="#7567e9" font-size="11" font-weight="900">0101</text>
+            </g>
+            <g class="anim-float">
+              <circle cx="185" cy="44" r="14" fill="#ffcf59"/>
+              <path d="M185 37v8M185 49h.01" stroke="#29345f" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h3>Introduction to Computers</h3>
+          <span class="card-link">Open book →</span>
+        </div>
+      </button>
+
+      <!-- MODULE 02 -->
+      <button class="module-card card-purple" data-module="1" type="button">
+        <div class="module-top-row">
+          <span class="module-number">MODULE 02</span>
+          <span class="book-dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="module-art-box" aria-hidden="true">
+          <svg viewBox="0 0 220 150" fill="none">
+            <circle cx="110" cy="75" r="56" fill="#e5e0ff" class="anim-pulse"/>
+            <g class="anim-float">
+              <rect x="34" y="68" width="104" height="46" rx="10" fill="#ffffff" stroke="#7567e9" stroke-width="3.5"/>
+              <rect x="44" y="77" width="14" height="10" rx="3" fill="#b8b0f7"/>
+              <rect x="62" y="77" width="14" height="10" rx="3" fill="#b8b0f7"/>
+              <rect x="80" y="77" width="14" height="10" rx="3" fill="#b8b0f7"/>
+              <rect x="98" y="77" width="14" height="10" rx="3" fill="#b8b0f7"/>
+              <rect x="116" y="77" width="12" height="10" rx="3" fill="#ffcf59"/>
+              <rect x="52" y="93" width="66" height="10" rx="4" fill="#7567e9"/>
+            </g>
+            <g class="anim-float-delay">
+              <rect x="150" y="64" width="34" height="52" rx="17" fill="#ffffff" stroke="#6f69d9" stroke-width="3.5"/>
+              <line x1="167" y1="64" x2="167" y2="85" stroke="#6f69d9" stroke-width="2.5"/>
+              <rect x="164" y="71" width="6" height="10" rx="3" fill="#59c9e8"/>
+            </g>
+            <g transform="translate(86, 22)">
+              <rect x="0" y="14" width="6" height="22" rx="3" fill="#7567e9" class="anim-wave-1"/>
+              <rect x="11" y="6" width="6" height="30" rx="3" fill="#59c9e8" class="anim-wave-2"/>
+              <rect x="22" y="10" width="6" height="26" rx="3" fill="#ffcf59" class="anim-wave-3"/>
+              <rect x="33" y="4" width="6" height="32" rx="3" fill="#7567e9" class="anim-wave-1"/>
+              <rect x="44" y="12" width="6" height="24" rx="3" fill="#59c9e8" class="anim-wave-2"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h3>Parts & Input/Output Devices</h3>
+          <span class="card-link">Open book →</span>
+        </div>
+      </button>
+
+      <!-- MODULE 03 -->
+      <button class="module-card card-yellow" data-module="2" type="button">
+        <div class="module-top-row">
+          <span class="module-number">MODULE 03</span>
+          <span class="book-dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="module-art-box" aria-hidden="true">
+          <svg viewBox="0 0 220 150" fill="none">
+            <circle cx="110" cy="75" r="56" fill="#fff0c2" class="anim-pulse"/>
+            <g class="anim-spin" transform="translate(154, 42)">
+              <circle cx="0" cy="0" r="16" fill="#ffcf59" stroke="#e09f1f" stroke-width="3"/>
+              <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+            </g>
+            <g class="anim-spin-rev" transform="translate(178, 66)">
+              <circle cx="0" cy="0" r="11" fill="#7567e9"/>
+              <circle cx="0" cy="0" r="4" fill="#ffffff"/>
+            </g>
+            <g class="anim-float">
+              <rect x="42" y="44" width="98" height="62" rx="9" fill="#29345f" stroke="#6f69d9" stroke-width="3.5"/>
+              <rect x="50" y="52" width="82" height="46" rx="5" fill="#e6f6ff"/>
+              <circle cx="91" cy="75" r="13" stroke="#7567e9" stroke-width="3" stroke-dasharray="16 6" class="anim-spin"/>
+              <path d="M30 106h122l-8 11H38l-8-11z" fill="#8b84f2"/>
+            </g>
+            <g class="anim-float-delay">
+              <rect x="148" y="82" width="28" height="46" rx="7" fill="#ffffff" stroke="#29345f" stroke-width="3"/>
+              <rect x="153" y="89" width="18" height="28" rx="3" fill="#7af1ed"/>
+              <circle cx="162" cy="122" r="2" fill="#29345f"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h3>Types & How Computers Work</h3>
+          <span class="card-link">Open book →</span>
+        </div>
+      </button>
+
+      <!-- MODULE 04 -->
+      <button class="module-card card-pink" data-module="3" type="button">
+        <div class="module-top-row">
+          <span class="module-number">MODULE 04</span>
+          <span class="book-dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="module-art-box" aria-hidden="true">
+          <svg viewBox="0 0 220 150" fill="none">
+            <circle cx="110" cy="75" r="56" fill="#ffd9e5" class="anim-pulse"/>
+            <g class="anim-float">
+              <rect x="46" y="46" width="66" height="66" rx="14" fill="#29345f" stroke="#7567e9" stroke-width="3.5"/>
+              <rect x="61" y="61" width="36" height="36" rx="8" fill="#7567e9"/>
+              <circle cx="79" cy="79" r="8" fill="#7af1ed"/>
+              <path d="M62 38v8M79 38v8M96 38v8M62 112v8M79 112v8M96 112v8M38 62h8M38 79h8M38 96h8" stroke="#f0627f" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g class="anim-float-delay">
+              <rect x="116" y="28" width="66" height="46" rx="10" fill="#ffffff" stroke="#59c9e8" stroke-width="3"/>
+              <circle cx="126" cy="37" r="2.5" fill="#f0627f"/>
+              <circle cx="134" cy="37" r="2.5" fill="#ffcf59"/>
+              <circle cx="142" cy="37" r="2.5" fill="#38b87c"/>
+              <rect x="125" y="46" width="46" height="7" rx="3.5" fill="#b6e7f7"/>
+              <rect x="125" y="57" width="32" height="7" rx="3.5" fill="#d9d5ff"/>
+            </g>
+            <g class="anim-float">
+              <rect x="124" y="84" width="54" height="38" rx="9" fill="#ffffff" stroke="#f0627f" stroke-width="3"/>
+              <path d="M145 96l12 7-12 7V96z" fill="#f0627f"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h3>Hardware & Software</h3>
+          <span class="card-link">Open book →</span>
+        </div>
+      </button>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer">
+  <a class="brand" href="#home"><span class="brand-icon">✦</span> Computer World</a>
+  <p>Learn · Explore · Imagine</p>
+  <small>Chapter 1: Introduction to Computer Science</small>
+</footer>
+
+<!-- =========================================================
+     SINGLE-SCREEN DIGITAL BOOK READER (100dvh, Fixed Viewport)
+     Left Fixed Sidebar (Contents) + Right Full-Space 3D Book
+     ========================================================= -->
+<section class="reader-section" id="learning-room" hidden>
+  <!-- Left Fixed Sidebar -->
+  <aside class="toc" aria-label="Module contents">
+    <div class="toc-badge" id="toc-badge">MODULE 01</div>
+    <h4 id="toc-title">Introduction to Computers</h4>
+    <div class="toc-prog-row">
+      <span>Progress</span>
+      <span id="toc-progress-label">1 / 7</span>
+    </div>
+    <div class="progress"><i id="toc-progress-bar" style="width: 14%"></i></div>
+    <div class="toc-label">Contents</div>
+    <div class="list" id="toc-list"></div>
+  </aside>
+
+  <!-- Right Full-Space 3D Book Stage -->
+  <div class="reader-main">
+    <!-- Clean Top Navigation Bar with Back, Module Pill, Page Counter & Top-Right Byte -->
+    <div class="reader-topbar">
+      <div class="reader-topbar-left">
+        <button class="back-button" id="back-modules" type="button">← Back to Modules</button>
+        <span class="reader-mod-pill" id="reader-mod-pill">MODULE 01 · INTRODUCTION</span>
+        <span class="reader-page-pill" id="reader-page-pill">Page 1 of 7</span>
+      </div>
+
+      <div class="top-byte-wrap">
+        <button class="top-byte-hint" id="top-byte-hint" type="button">Ask Byte 💡</button>
+        <button class="top-byte-btn" id="top-byte-btn" type="button" aria-label="Click Byte for a random tip about this topic">
+          <span class="top-antenna-tip"></span>
+          <span class="eye"></span>
+          <span class="eye"></span>
+        </button>
+        <div class="top-byte-popover" id="top-byte-popover" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="book-shell" id="book-shell">
+      <div class="book-spine"></div>
+      <article class="book-page" id="book-page" aria-live="polite">
+        <div class="page-top">
+          <span id="topic-label">TOPIC 01</span>
+          <span id="topic-icon">🌟</span>
+        </div>
+        <div class="page-content" id="page-content"></div>
+        <div class="page-bottom">
+          <span id="book-footer-module">COMPUTER WORLD · MODULE 01</span>
+          <span id="page-number">01</span>
+        </div>
+      </article>
+      <div class="page-turn-shade"></div>
+    </div>
+
+    <div class="reader-controls">
+      <button class="page-button" id="previous-page" type="button">← Previous</button>
+      <div class="page-dots" id="page-dots"></div>
+      <button class="primary-button" id="next-page" type="button">Next →</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  /* =========================================================
+     1. MODULE DATA (Rich Illustrated Lessons, Quizzes & Byte Tips)
+     ========================================================= */
+  const modules = [
+    {
+      title: "Introduction to Computers",
+      icon: "🖥️",
+      byteTips: [
+        "Fun fact: Long ago, 'computers' were actually people who solved maths problems by hand! 🧮",
+        "Your phone today is millions of times faster than the computers that sent astronauts to the Moon! 🚀",
+        "A computer follows instructions step-by-step—it never gets bored or tired! 💡",
+        "Look around next time you visit a shop or train station—computers are helping behind the scenes! 🌍",
+        "Input → Process → Store → Output: those four steps give a computer its superpower! ⚡"
+      ],
+      pages: [
+        {
+          topic: "Welcome, Computer Explorer!",
+          icon: "👋",
+          html: `<h3>Let's begin our adventure!</h3>
+            <div class="lesson-hero-banner">
+              <div>
+                <h4>Welcome to Chapter 01</h4>
+                <p>Computers are smart electronic helpers found at school, at home, in shops, hospitals, and offices all over the world.</p>
+              </div>
+              <div class="lesson-hero-art" aria-hidden="true">
+                <svg viewBox="0 0 90 74" fill="none">
+                  <rect x="14" y="10" width="62" height="40" rx="8" fill="#29345f" stroke="#7567e9" stroke-width="3"/>
+                  <rect x="20" y="16" width="50" height="28" rx="4" fill="#eef6ff"/>
+                  <circle cx="45" cy="30" r="8" fill="#ffcf59"/>
+                  <path d="M36 50h18l4 10H32l4-10z" fill="#8b84f2"/>
+                </svg>
+              </div>
+            </div>
+            <div class="definition">In this book, you will discover what a computer is, why people use it, and where computers help us every single day.</div>
+            <div class="mini-check-grid">
+              <div class="mini-check-card"><div class="mc-ico">🎯</div><div><b>Your Mission</b><span>Learn the building blocks of computers in bite-sized pages.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🤖</div><div><b>Byte at Top-Right</b><span>Click Byte in the top bar anytime for a surprise tip!</span></div></div>
+            </div>`
+        },
+        {
+          topic: "What is a computer?",
+          icon: "🖥️",
+          html: `<h3>What is a computer?</h3>
+            <p>A <b>computer</b> is an electronic machine that takes in data, processes it quickly, saves information, and gives useful results.</p>
+            <div class="diagram-card">
+              <div class="diagram-caption">⚡ How a computer helps you</div>
+              <div class="ipos-flow">
+                <div class="ipos-step"><span class="step-num">STEP 1</span><span class="step-ico">📥</span><b>Accepts Data</b><small>Receives words, numbers or clicks.</small></div>
+                <div class="ipos-step"><span class="step-num">STEP 2</span><span class="step-ico">⚙️</span><b>Processes</b><small>Follows instructions super fast.</small></div>
+                <div class="ipos-step"><span class="step-num">STEP 3</span><span class="step-ico">💾</span><b>Stores Info</b><small>Keeps files safe for later.</small></div>
+                <div class="ipos-step"><span class="step-num">STEP 4</span><span class="step-ico">✨</span><b>Gives Result</b><small>Shows pictures, text or sound.</small></div>
+              </div>
+            </div>
+            <div class="remember-box"><b>Remember:</b> A computer never guesses—it works by following the exact instructions given to it.</div>`
+        },
+        {
+          topic: "Why do we use computers?",
+          icon: "🌟",
+          html: `<h3>Why do people love using computers?</h3>
+            <p>Computers help people finish tasks faster, neater, and with fewer mistakes.</p>
+            <div class="compare-split">
+              <div class="compare-box purple-tint">
+                <div class="compare-box-head"><span>📚</span><b>Learning & Creativity</b></div>
+                <p>Students explore interactive lessons, write stories, paint digital art, and solve maths puzzles.</p>
+                <div class="tag-row"><span class="pill-tag">Projects</span><span class="pill-tag">Drawing</span><span class="pill-tag">Coding</span></div>
+              </div>
+              <div class="compare-box cyan-tint">
+                <div class="compare-box-head"><span>🏥</span><b>Work & Everyday Care</b></div>
+                <p>Doctors check patient scans, banks keep money records safe, and families stay connected.</p>
+                <div class="tag-row"><span class="pill-tag">Hospitals</span><span class="pill-tag">Banks</span><span class="pill-tag">Video Calls</span></div>
+              </div>
+            </div>`
+        },
+        {
+          topic: "Computers around us",
+          icon: "🌍",
+          html: `<h3>Where can we spot computers?</h3>
+            <p>Look closely on your next walk around town—computers are working in almost every building!</p>
+            <div class="mini-check-grid">
+              <div class="mini-check-card"><div class="mc-ico">🏫</div><div><b>Schools & Libraries</b><span>For smart classrooms, research, and student projects.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🛒</div><div><b>Shops & Supermarkets</b><span>For scanning barcodes, printing bills, and counting stock.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🚉</div><div><b>Airports & Stations</b><span>For booking tickets, checking schedules, and seat maps.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🏠</div><div><b>At Home</b><span>For watching cartoons, listening to music, and playing games.</span></div></div>
+            </div>
+            <div class="remember-box"><b>Explorer Challenge:</b> Count how many computers you spot today!</div>`
+        },
+        {
+          topic: "Quick revision",
+          icon: "🔁",
+          html: `<h3>Chapter Snapshot: Key Takeaways</h3>
+            <ul>
+              <li>A <b>computer</b> is an electronic device that follows instructions.</li>
+              <li>It accepts data, processes it, stores information, and produces results.</li>
+              <li>Computers help us learn, create, communicate, and solve problems.</li>
+              <li>We find computers in schools, hospitals, banks, shops, stations, and homes.</li>
+            </ul>
+            <div class="definition">Say it aloud in your own words: "A computer is an electronic machine that…"</div>`
+        },
+        {
+          topic: "Check your learning",
+          icon: "🏆",
+          html: `<h3>Ready for the Module 1 Quiz?</h3>
+            <p>Before turning to the quiz page, check if you can answer these 4 warm-up questions:</p>
+            <div class="mini-check-grid">
+              <div class="mini-check-card"><div class="mc-ico">❓</div><div><b>Question 1</b><span>What kind of device is a computer?</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">❓</div><div><b>Question 2</b><span>Name 3 places where computers are used.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">❓</div><div><b>Question 3</b><span>How do computers help students at school?</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">❓</div><div><b>Question 4</b><span>What does a computer follow to do a task?</span></div></div>
+            </div>
+            <div class="remember-box"><b>Next Page:</b> Click <b>Module Quiz 🏆</b> below to test your score!</div>`
+        }
+      ],
+      quiz: [
+        ["What type of device is a computer?", ["An electronic device", "A type of food", "A musical instrument", "A toy animal"], 0, "A computer is an electronic device that works with data and instructions."],
+        ["Which of these is a common use of a computer at school?", ["Cooking lunch", "Learning lessons", "Washing clothes", "Growing plants"], 1, "Students use computers to learn, research and prepare projects."],
+        ["Where might a computer help people manage money?", ["A garden", "A playground", "A bank", "A beach"], 2, "Banks use computers to manage accounts and records."],
+        ["What does a computer follow to complete a task?", ["Weather", "Dreams", "Colours", "Instructions"], 3, "A computer follows instructions to perform tasks."]
+      ]
+    },
+    {
+      title: "Parts & Input/Output Devices",
+      icon: "⌨️",
+      byteTips: [
+        "The very first computer mouse invented in 1964 was carved out of a block of wood! 🖱️",
+        "Look at the top letter row on a keyboard: Q-W-E-R-T-Y! It was arranged to prevent typewriter jams! ⌨️",
+        "A touchscreen is special—it works as BOTH an input device and an output device! 📱",
+        "Microphones and cameras send data IN, while monitors, speakers, and printers send results OUT! 🎤🖨️",
+        "Inside the system unit sits the processor—the busy 'brain' of the computer! 🧠"
+      ],
+      pages: [
+        {
+          topic: "Meet the computer",
+          icon: "🖥️",
+          html: `<h3>A computer works like a team</h3>
+            <p>A desktop computer has four main parts. Each part has its own special job to help the whole team work smoothly.</p>
+            <div class="mini-check-grid">
+              <div class="mini-check-card"><div class="mc-ico">🖥️</div><div><b>Monitor</b><span>The bright screen that displays words, drawings, and videos.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🧰</div><div><b>System Unit</b><span>The tower box holding the brain (CPU), memory, and storage.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">⌨️</div><div><b>Keyboard</b><span>Rows of letter, number, and symbol keys used for typing.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🖱️</div><div><b>Mouse</b><span>A hand-held pointer used to click, drag, and open icons.</span></div></div>
+            </div>`
+        },
+        {
+          topic: "Monitor and system unit",
+          icon: "🖥️",
+          html: `<h3>The Screen & The Brain Box</h3>
+            <div class="compare-split">
+              <div class="compare-box cyan-tint">
+                <div class="compare-box-head"><span>🖥️</span><b>Monitor (Display)</b></div>
+                <p>Looks like a television screen. Whatever you type or draw appears right on the monitor so you can see your work.</p>
+                <div class="tag-row"><span class="pill-tag">Shows Text</span><span class="pill-tag">Shows Videos</span></div>
+              </div>
+              <div class="compare-box purple-tint">
+                <div class="compare-box-head"><span>🧰</span><b>System Unit</b></div>
+                <p>Houses the <b>Processor (CPU)</b>, memory, and storage drives that do all the thinking and calculating inside.</p>
+                <div class="tag-row"><span class="pill-tag">Processor</span><span class="pill-tag">Memory</span><span class="pill-tag">Storage</span></div>
+              </div>
+            </div>
+            <div class="definition">The monitor shows us the result, while the system unit processes all the information behind the scenes.</div>`
+        },
+        {
+          topic: "Keyboard and mouse",
+          icon: "⌨️",
+          html: `<h3>Talking to your computer</h3>
+            <p>We use the <b>keyboard</b> and <b>mouse</b> together to tell the computer what we want it to do.</p>
+            <div class="compare-split">
+              <div class="compare-box amber-tint">
+                <div class="compare-box-head"><span>⌨️</span><b>Keyboard Actions</b></div>
+                <p>Press letter keys to write a story, number keys for sums, and the spacebar to add spaces between words.</p>
+                <div class="tag-row"><span class="pill-tag">Letters A–Z</span><span class="pill-tag">Numbers 0–9</span><span class="pill-tag">Enter Key</span></div>
+              </div>
+              <div class="compare-box purple-tint">
+                <div class="compare-box-head"><span>🖱️</span><b>Mouse Actions</b></div>
+                <p>Move the arrow pointer across the screen, click to select an item, double-click to open apps, or drag shapes.</p>
+                <div class="tag-row"><span class="pill-tag">Point</span><span class="pill-tag">Click</span><span class="pill-tag">Drag & Drop</span></div>
+              </div>
+            </div>`
+        },
+        {
+          topic: "Input devices",
+          icon: "📥",
+          html: `<h3>Input Devices: Sending Data IN</h3>
+            <p><b>Input devices</b> let us send words, clicks, sounds, and pictures <b>into</b> the computer.</p>
+            <div class="diagram-card">
+              <div class="diagram-caption">📥 Information travels FROM you → INTO the computer</div>
+              <div class="ipos-flow">
+                <div class="ipos-step"><span class="step-num">TEXT</span><span class="step-ico">⌨️</span><b>Keyboard</b><small>Types letters & numbers.</small></div>
+                <div class="ipos-step"><span class="step-num">POINTER</span><span class="step-ico">🖱️</span><b>Mouse</b><small>Clicks & selects items.</small></div>
+                <div class="ipos-step"><span class="step-num">AUDIO</span><span class="step-ico">🎤</span><b>Microphone</b><small>Records voice & music.</small></div>
+                <div class="ipos-step"><span class="step-num">VIDEO</span><span class="step-ico">📷</span><b>Camera</b><small>Captures photos & video.</small></div>
+              </div>
+            </div>`
+        },
+        {
+          topic: "Output devices",
+          icon: "📤",
+          html: `<h3>Output Devices: Getting Results OUT</h3>
+            <p><b>Output devices</b> show, print, or play the finished results <b>out</b> from the computer to us.</p>
+            <div class="diagram-card">
+              <div class="diagram-caption">📤 Results travel FROM the computer → OUT to you</div>
+              <div class="ipos-flow">
+                <div class="ipos-step"><span class="step-num">VISUAL</span><span class="step-ico">🖥️</span><b>Monitor</b><small>Displays images on screen.</small></div>
+                <div class="ipos-step"><span class="step-num">PAPER</span><span class="step-ico">🖨️</span><b>Printer</b><small>Prints pages on paper.</small></div>
+                <div class="ipos-step"><span class="step-num">ROOM SOUND</span><span class="step-ico">🔊</span><b>Speakers</b><small>Play loud audio & songs.</small></div>
+                <div class="ipos-step"><span class="step-num">PERSONAL</span><span class="step-ico">🎧</span><b>Headphones</b><small>Private listening for you.</small></div>
+              </div>
+            </div>`
+        },
+        {
+          topic: "Quick revision",
+          icon: "🔁",
+          html: `<h3>Input vs Output at a Glance</h3>
+            <div class="definition"><b>IN</b>put = Data goes <b>IN</b> to the computer (Keyboard, Mouse, Mic, Camera).<br/><b>OUT</b>put = Results come <b>OUT</b> of the computer (Monitor, Printer, Speakers).</div>
+            <ul>
+              <li>A desktop computer has four core parts: monitor, system unit, keyboard, and mouse.</li>
+              <li>Input devices carry your instructions into the system unit.</li>
+              <li>Output devices share the computer's finished work with you.</li>
+            </ul>
+            <div class="remember-box"><b>Next Page:</b> Ready to ace the <b>Module 2 Quiz 🏆</b>? Turn the page!</div>`
+        }
+      ],
+      quiz: [
+        ["Which one is an input device?", ["Printer", "Keyboard", "Speakers", "Monitor"], 1, "A keyboard sends letters and numbers into the computer."],
+        ["Which device prints results on paper?", ["Mouse", "Microphone", "Printer", "Camera"], 2, "A printer is an output device that prints on paper."],
+        ["Which part is the screen of a computer?", ["Monitor", "System unit", "Mouse", "Keyboard"], 0, "The monitor displays text, pictures and videos."],
+        ["A microphone is an ___ device.", ["output", "storage", "power", "input"], 3, "A microphone enters sound into the computer, so it is input."]
+      ]
+    },
+    {
+      title: "Types & How Computers Work",
+      icon: "💻",
+      byteTips: [
+        "Even a smartwatch on your wrist is a tiny computer with a screen, battery, and processor! ⌚",
+        "IPOS stands for Input, Processing, Output, and Storage—every computer follows this cycle! 🔄",
+        "When you tap a game on a tablet, your touch is Input and the moving picture is Output! 🎮",
+        "Laptops pack a screen, keyboard, touchpad, and battery into one portable computer! 💻",
+        "Saving your artwork so you can open it tomorrow is the 'Storage' step of IPOS! 💾"
+      ],
+      pages: [
+        {
+          topic: "Different types of computers",
+          icon: "💻",
+          html: `<h3>Computers come in many shapes & sizes!</h3>
+            <p>Different people need different kinds of computers depending on where they work, study, or travel.</p>
+            <div class="mini-check-grid">
+              <div class="mini-check-card"><div class="mc-ico">🖥️</div><div><b>Desktop Computer</b><span>Stays on a desk at home, school, or an office.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">💻</div><div><b>Laptop Computer</b><span>Folds shut like a book and runs on a rechargeable battery.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">📲</div><div><b>Tablet</b><span>A thin, flat touchscreen computer great for reading and drawing.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">📱</div><div><b>Smartphone</b><span>A pocket-sized computer for calls, photos, maps, and apps.</span></div></div>
+            </div>`
+        },
+        {
+          topic: "Desktop and laptop",
+          icon: "🖥️",
+          html: `<h3>Desktop vs Laptop</h3>
+            <div class="compare-split">
+              <div class="compare-box purple-tint">
+                <div class="compare-box-head"><span>🖥️</span><b>Desktop</b></div>
+                <p>Has separate parts (monitor, system unit, keyboard, mouse) connected on a desk and plugged into wall power.</p>
+                <div class="tag-row"><span class="pill-tag">Fixed Desk</span><span class="pill-tag">Large Screen</span></div>
+              </div>
+              <div class="compare-box cyan-tint">
+                <div class="compare-box-head"><span>💻</span><b>Laptop</b></div>
+                <p>Builds the screen, keyboard, touchpad, and battery into one lightweight body so you can carry it anywhere.</p>
+                <div class="tag-row"><span class="pill-tag">Portable</span><span class="pill-tag">Built-in Battery</span></div>
+              </div>
+            </div>
+            <div class="remember-box"><b>Think:</b> If you are travelling on a train, a <b>laptop</b> is much easier to carry than a desktop!</div>`
+        },
+        {
+          topic: "Tablet and smartphone",
+          icon: "📱",
+          html: `<h3>Touchscreen Computers in Your Hands</h3>
+            <p>You don't always need a separate keyboard or mouse—tablets and smartphones respond directly to your fingers!</p>
+            <div class="compare-split">
+              <div class="compare-box amber-tint">
+                <div class="compare-box-head"><span>📲</span><b>Tablet</b></div>
+                <p>Features a wide touchscreen for e-books, educational games, videos, and finger or stylus drawing.</p>
+              </div>
+              <div class="compare-box purple-tint">
+                <div class="compare-box-head"><span>📱</span><b>Smartphone</b></div>
+                <p>Fits right in your pocket while running apps, taking photos, sending messages, and searching the web.</p>
+              </div>
+            </div>
+            <div class="definition">Smartphones and tablets are true computers because they process information and run software programs!</div>`
+        },
+        {
+          topic: "How does a computer work?",
+          icon: "⚙️",
+          html: `<h3>Inside a Computer's Workflow</h3>
+            <p>Every single time you use a computer—whether typing a message or playing a song—it follows four logical steps in order:</p>
+            <div class="diagram-card">
+              <div class="diagram-caption">🔄 The 4-Step Computer Engine</div>
+              <div class="ipos-flow">
+                <div class="ipos-step"><span class="step-num">01 · IN</span><span class="step-ico">📥</span><b>Input</b><small>You type <code>5 + 3</code> on the keyboard.</small></div>
+                <div class="ipos-step"><span class="step-num">02 · WORK</span><span class="step-ico">⚙️</span><b>Processing</b><small>The CPU adds 5 and 3 together.</small></div>
+                <div class="ipos-step"><span class="step-num">03 · OUT</span><span class="step-ico">📺</span><b>Output</b><small>The monitor displays <code>8</code>.</small></div>
+                <div class="ipos-step"><span class="step-num">04 · SAVE</span><span class="step-ico">💾</span><b>Storage</b><small>You save the file to open later.</small></div>
+              </div>
+            </div>`
+        },
+        {
+          topic: "The IPOS cycle",
+          icon: "🔄",
+          html: `<h3>Remember the Magic Word: IPOS</h3>
+            <p><b>I - P - O - S</b> stands for <b>Input, Processing, Output, and Storage</b>.</p>
+            <ul>
+              <li><b>I — Input:</b> Entering raw data into the computer using a keyboard, mouse, or touchscreen.</li>
+              <li><b>P — Processing:</b> Working on the data inside the processor to solve or organize it.</li>
+              <li><b>O — Output:</b> Showing or playing the finished answer on a monitor, printer, or speakers.</li>
+              <li><b>S — Storage:</b> Saving your work safely on a drive so it is ready whenever you return.</li>
+            </ul>
+            <div class="remember-box"><b>Next Page:</b> Test your IPOS knowledge in the <b>Module 3 Quiz 🏆</b>!</div>`
+        }
+      ],
+      quiz: [
+        ["Which computer is easiest to carry around?", ["Desktop", "Laptop", "Monitor", "Printer"], 1, "A laptop has a built-in screen, keyboard and battery."],
+        ["What does IPOS stand for?", ["Input, Processing, Output, Storage", "Internet, Print, Open, Save", "Input, Power, Open, Start", "Idea, Plan, Open, Share"], 0, "IPOS means Input, Processing, Output and Storage."],
+        ["Why is a smartphone also a computer?", ["It has a camera", "It is small", "It processes information and runs programs", "It can ring"], 2, "Anything that processes information and runs programs is a computer."],
+        ["Saving your work belongs to which IPOS step?", ["Input", "Processing", "Output", "Storage"], 3, "Storage means saving information for later use."]
+      ]
+    },
+    {
+      title: "Hardware & Software",
+      icon: "🧩",
+      byteTips: [
+        "The first real 'computer bug' in 1947 was an actual moth found inside a computer switch! 🦋",
+        "Easy trick: If you can touch it with your hands, it's Hardware! 🖥️",
+        "System software (like an operating system) wakes the computer up when you press power! ⚡",
+        "Paint apps, games, and web browsers are all Application Software! 🎨",
+        "Hardware and Software are best friends—neither one works without the other! 🤝"
+      ],
+      pages: [
+        {
+          topic: "What is hardware?",
+          icon: "🧩",
+          html: `<h3>Hardware: Parts You Can See & Touch</h3>
+            <p><b>Hardware</b> means all the physical parts of a computer system that you can actually touch with your hands.</p>
+            <div class="mini-check-grid">
+              <div class="mini-check-card"><div class="mc-ico">🖥️</div><div><b>Monitor</b><span>A physical screen you can see and touch.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">⌨️</div><div><b>Keyboard</b><span>Physical keys you press with your fingers.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🖱️</div><div><b>Mouse</b><span>A physical device you hold and click.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🖨️</div><div><b>Printer</b><span>A machine that prints ink onto real paper.</span></div></div>
+            </div>`
+        },
+        {
+          topic: "Hardware examples",
+          icon: "🔧",
+          html: `<h3>Outside & Inside Hardware</h3>
+            <p>Hardware isn't just what sits on your desk—it also includes the parts tucked safely inside the system unit!</p>
+            <div class="compare-split">
+              <div class="compare-box purple-tint">
+                <div class="compare-box-head"><span>🔌</span><b>External Hardware</b></div>
+                <p>Parts connected on the outside that we use directly every day.</p>
+                <div class="tag-row"><span class="pill-tag">Keyboard</span><span class="pill-tag">Mouse</span><span class="pill-tag">Monitor</span><span class="pill-tag">Speakers</span></div>
+              </div>
+              <div class="compare-box cyan-tint">
+                <div class="compare-box-head"><span>🧠</span><b>Internal Hardware</b></div>
+                <p>Parts inside the case that process and store information.</p>
+                <div class="tag-row"><span class="pill-tag">Processor (CPU)</span><span class="pill-tag">Memory (RAM)</span><span class="pill-tag">Storage Drive</span></div>
+              </div>
+            </div>
+            <div class="remember-box"><b>Golden Rule:</b> If it is a physical computer part you can hold or touch, it is <b>hardware</b>.</div>`
+        },
+        {
+          topic: "What is software?",
+          icon: "💿",
+          html: `<h3>Software: The Programs & Instructions</h3>
+            <p><b>Software</b> is a set of coded programs and instructions that tell the hardware what to do.</p>
+            <p>You cannot pick up software in your hands—instead, you see and use it on the screen!</p>
+            <div class="mini-check-grid">
+              <div class="mini-check-card"><div class="mc-ico">🌐</div><div><b>Web Browser</b><span>Lets you explore websites and learn online.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🎨</div><div><b>Paint & Drawing App</b><span>Lets you brush, colour, and create artwork.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">📝</div><div><b>Word Processor</b><span>Helps you write stories, essays, and letters.</span></div></div>
+              <div class="mini-check-card"><div class="mc-ico">🎮</div><div><b>Educational Games</b><span>Fun interactive worlds powered by code.</span></div></div>
+            </div>`
+        },
+        {
+          topic: "Types of software",
+          icon: "📚",
+          html: `<h3>Two Main Families of Software</h3>
+            <div class="compare-split">
+              <div class="compare-box amber-tint">
+                <div class="compare-box-head"><span>⚙️</span><b>1. System Software</b></div>
+                <p>Runs the computer itself and manages all hardware parts. An <b>Operating System</b> (like Windows, macOS, or Android) is system software.</p>
+                <div class="tag-row"><span class="pill-tag">Windows</span><span class="pill-tag">macOS</span><span class="pill-tag">Android</span></div>
+              </div>
+              <div class="compare-box purple-tint">
+                <div class="compare-box-head"><span>🚀</span><b>2. Application Software</b></div>
+                <p>Helps people do specific tasks like drawing pictures, typing homework, or browsing websites.</p>
+                <div class="tag-row"><span class="pill-tag">Paint App</span><span class="pill-tag">Browser</span><span class="pill-tag">Games</span></div>
+              </div>
+            </div>
+            <div class="definition">System software keeps the computer running; Application software helps YOU get creative tasks done!</div>`
+        },
+        {
+          topic: "Hardware vs software",
+          icon: "⚖️",
+          html: `<h3>How Hardware & Software Team Up</h3>
+            <div class="compare-split">
+              <div class="compare-box cyan-tint">
+                <div class="compare-box-head"><span>🖥️</span><b>Hardware = The Body</b></div>
+                <p>Physical parts you can see and touch—like the monitor, keyboard, mouse, and processor.</p>
+              </div>
+              <div class="compare-box purple-tint">
+                <div class="compare-box-head"><span>💿</span><b>Software = The Instructions</b></div>
+                <p>Invisible programs and apps that guide the hardware step-by-step on what to do next.</p>
+              </div>
+            </div>
+            <div class="remember-box"><b>Think of a Music Player:</b> The speakers are <b>hardware</b>, and the song app playing music is <b>software</b>!</div>`
+        },
+        {
+          topic: "Chapter revision",
+          icon: "🏆",
+          html: `<h3>Congratulations, Computer Explorer!</h3>
+            <ul>
+              <li>A computer accepts data, processes it, stores information, and produces results.</li>
+              <li><b>Input devices</b> send data in; <b>Output devices</b> display or play results out.</li>
+              <li>Computers include desktops, laptops, tablets, and smartphones—all following <b>IPOS</b>.</li>
+              <li><b>Hardware</b> is physical and touchable; <b>Software</b> consists of programs and instructions.</li>
+            </ul>
+            <div class="definition">You finished all 4 modules! Turn to the final page for the <b>Module 4 Quiz 🏆</b>!</div>`
+        }
+      ],
+      quiz: [
+        ["Hardware is…", ["Programs we install", "Physical parts we can touch", "Only the internet", "Only games"], 1, "Hardware is the physical part of a computer."],
+        ["Which one is software?", ["Keyboard", "Monitor", "Web browser", "Mouse"], 2, "A web browser is a program, so it is software."],
+        ["Windows is an example of…", ["Application software", "System software", "Hardware", "An output device"], 1, "An operating system is system software."],
+        ["Hardware is the body. Software…", ["is the battery", "is the screen", "is the desk", "tells it what to do"], 3, "Software gives the computer its instructions."]
+      ]
+    }
+  ];
+
+  /* =========================================================
+     2. MOBILE MENU & HERO BYTE ROBOT INTERACTIONS
+     ========================================================= */
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav-links');
+  menuButton?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+  nav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton?.setAttribute('aria-expanded', 'false');
+    })
+  );
+
+  const stage = document.getElementById('robot-stage');
+  const robot = document.getElementById('byte-robot');
+  const rHead = robot.querySelector('.robot-head');
+  const rBody = robot.querySelector('.robot-body');
+  const rAnt = robot.querySelector('.antenna');
+  const rEyes = robot.querySelectorAll('.eye');
+  const message = document.getElementById('robot-message');
+
+  const greetings = [
+    "Hi there! I'm Byte. 👋",
+    "Hello, explorer! Ready to learn?",
+    "Psst… pick any module book below!",
+    "You're doing great! Keep exploring!"
+  ];
+  const heroFacts = [
+    "The first computer mouse was made of wood! 🖱️",
+    "A computer only understands 0s and 1s. 0101!",
+    "Your phone is more powerful than old room-sized computers. 📱",
+    "The first computer bug was a real moth! 🦋",
+    "Computers can do millions of sums in one second. ⚡"
+  ];
+  let greetingIndex = 0, heroFactIndex = 0, greetingTimer, idleTimer, clickCount = 0, clickTimer;
+  let targetX = 0, targetY = 0, currX = 0, currY = 0;
+
+  function greet() {
+    message.textContent = greetings[greetingIndex++ % greetings.length];
+    robot.classList.remove('wave');
+    void robot.offsetWidth;
+    robot.classList.add('wave');
+    clearTimeout(greetingTimer);
+    greetingTimer = setTimeout(() => robot.classList.remove('wave'), 1800);
+  }
+
+  function wakeHeroRobot() {
+    if (robot.classList.contains('sleep')) {
+      robot.classList.remove('sleep');
+      message.textContent = "I'm awake! What shall we learn? ✨";
+    }
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      robot.classList.add('sleep');
+      message.textContent = "Zzz… tap me to wake up 😴";
+    }, 22000);
+  }
+
+  function doFact() {
+    wakeHeroRobot();
+    robot.classList.add('happy');
+    setTimeout(() => robot.classList.remove('happy'), 2400);
+    message.textContent = heroFacts[heroFactIndex++ % heroFacts.length];
+  }
+
+  function doDance() {
+    wakeHeroRobot();
+    robot.classList.remove('dance');
+    void robot.offsetWidth;
+    robot.classList.add('dance');
+    message.textContent = "Dance party! 🕺🎉";
+    setTimeout(() => robot.classList.remove('dance'), 3100);
+  }
+
+  function doSleep() {
+    clearTimeout(idleTimer);
+    robot.classList.add('sleep');
+    message.textContent = "Zzz… tap me to wake up 😴";
+  }
+
+  stage.querySelector('.byte-actions').addEventListener('click', (e) => {
+    const act = e.target.dataset.a;
+    if (!act) return;
+    e.stopPropagation();
+    ({ fact: doFact, dance: doDance, sleep: doSleep })[act]();
+  });
+
+  robot.addEventListener('click', (e) => {
+    e.stopPropagation();
+    wakeHeroRobot();
+    clickCount++;
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => (clickCount = 0), 1200);
+    if (clickCount >= 4) {
+      clickCount = 0;
+      doDance();
+    } else {
+      robot.classList.add('happy');
+      setTimeout(() => robot.classList.remove('happy'), 1500);
+      greet();
+    }
+  });
+
+  // Top-right Reader Byte elements
+  const topByteBtn = document.getElementById('top-byte-btn');
+  const topByteHint = document.getElementById('top-byte-hint');
+  const topBytePopover = document.getElementById('top-byte-popover');
+  const topByteEyes = topByteBtn.querySelectorAll('.eye');
+
+  window.addEventListener('pointermove', (e) => {
+    if (!document.body.classList.contains('book-mode')) {
+      wakeHeroRobot();
+      const r = stage.getBoundingClientRect();
+      if (r.width > 0) {
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        targetX = Math.max(-1, Math.min(1, (e.clientX - cx) / Math.max(240, window.innerWidth * 0.42)));
+        targetY = Math.max(-1, Math.min(1, (e.clientY - cy) / Math.max(220, window.innerHeight * 0.42)));
+        if (!robot.classList.contains('sleep')) {
+          const hr = rHead.getBoundingClientRect();
+          const dx = e.clientX - (hr.left + hr.width / 2);
+          const dy = e.clientY - (hr.top + hr.height / 2);
+          const d = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, d / 240);
+          rEyes.forEach((eye) => {
+            eye.style.transform = `translate(${((dx / d) * 5.5 * k).toFixed(2)}px, ${((dy / d) * 3.8 * k).toFixed(2)}px)`;
+          });
+        }
+      }
+    } else {
+      const br = topByteBtn.getBoundingClientRect();
+      if (br.width > 0) {
+        const dx = e.clientX - (br.left + br.width / 2);
+        const dy = e.clientY - (br.top + br.height / 2);
+        const d = Math.hypot(dx, dy) || 1;
+        const k = Math.min(1, d / 260);
+        topByteEyes.forEach((eye) => {
+          eye.style.transform = `translate(${((dx / d) * 2.5 * k).toFixed(2)}px, ${((dy / d) * 1.8 * k).toFixed(2)}px)`;
+        });
+      }
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    targetX = 0;
+    targetY = 0;
+    rEyes.forEach((eye) => (eye.style.transform = ''));
+    topByteEyes.forEach((eye) => (eye.style.transform = ''));
+  });
+
+  (function animateHeroRobot() {
+    currX += (targetX - currX) * 0.13;
+    currY += (targetY - currY) * 0.13;
+    if (!robot.classList.contains('sleep') && !robot.classList.contains('dance')) {
+      robot.style.transform = `translate(${(currX * 13).toFixed(2)}px, ${(currY * 9).toFixed(2)}px) rotate(${(currX * 3).toFixed(2)}deg)`;
+      rHead.style.transform = `translate(${(currX * 6).toFixed(2)}px, ${(currY * 4).toFixed(2)}px) rotate(${(currX * 6.5).toFixed(2)}deg)`;
+      rBody.style.transform = `rotate(${(-currX * 2.5).toFixed(2)}deg)`;
+      rAnt.style.transform = `rotate(${(currX * 14).toFixed(2)}deg)`;
+    }
+    requestAnimationFrame(animateHeroRobot);
+  })();
+
+  setInterval(() => {
+    if (!robot.classList.contains('sleep')) robot.classList.add('blink');
+    topByteBtn.classList.add('blink');
+    setTimeout(() => {
+      robot.classList.remove('blink');
+      topByteBtn.classList.remove('blink');
+    }, 160);
+  }, 3400);
+
+  wakeHeroRobot();
+
+  /* =========================================================
+     3. SINGLE-SCREEN DIGITAL BOOK READER & REALISTIC 3D PAGE FLIP
+     ========================================================= */
+  const headerEl = document.getElementById('site-header');
+  const homeMainEl = document.getElementById('home-main');
+  const footerEl = document.getElementById('site-footer');
+  const room = document.getElementById('learning-room');
+  const grid = document.getElementById('module-grid');
+
+  const tocBadge = document.getElementById('toc-badge');
+  const tocTitle = document.getElementById('toc-title');
+  const tocProgLabel = document.getElementById('toc-progress-label');
+  const tocProgBar = document.getElementById('toc-progress-bar');
+  const tocList = document.getElementById('toc-list');
+
+  const readerModPill = document.getElementById('reader-mod-pill');
+  const readerPagePill = document.getElementById('reader-page-pill');
+
+  const bookShell = document.getElementById('book-shell');
+  const bookPage = document.getElementById('book-page');
+  const topicLabel = document.getElementById('topic-label');
+  const topicIcon = document.getElementById('topic-icon');
+  const content = document.getElementById('page-content');
+  const bookFooterMod = document.getElementById('book-footer-module');
+  const pageNumber = document.getElementById('page-number');
+  const prevBtn = document.getElementById('previous-page');
+  const nextBtn = document.getElementById('next-page');
+  const dotsWrap = document.getElementById('page-dots');
+
+  let activeModule = 0;
+  let activePage = 0; // 0 .. pages.length - 1 = lesson pages; pages.length = Module Quiz
+  const seenPages = modules.map(() => new Set());
+  const quizStates = modules.map(() => ({ i: 0, a: [], done: false }));
+  const LETTERS = 'ABCD';
+  let topPopoverTimer = null;
+  let tipSeq = 0;
+
+  function openModule(modIdx) {
+    activeModule = modIdx;
+    activePage = 0;
+    headerEl.hidden = true;
+    homeMainEl.hidden = true;
+    footerEl.hidden = true;
+    document.body.classList.add('book-mode');
+    room.hidden = false;
+    topBytePopover.classList.remove('show');
+    renderPage();
+  }
+
+  function closeModule() {
+    room.hidden = true;
+    topBytePopover.classList.remove('show');
+    document.body.classList.remove('book-mode');
+    headerEl.hidden = false;
+    homeMainEl.hidden = false;
+    footerEl.hidden = false;
+    document.getElementById('modules')?.scrollIntoView({ behavior: 'auto' });
+  }
+
+  // Realistic 3D Page-Turn Leaf Flip (works for Next, Previous, Sidebar & Page Dots)
+  function goToPage(targetIdx) {
+    const m = modules[activeModule];
+    const totalSteps = m.pages.length + 1;
+    if (targetIdx < 0 || targetIdx >= totalSteps || targetIdx === activePage) return;
+
+    const dirClass = targetIdx > activePage ? 'flip-next' : 'flip-prev';
+    const leavesCount = Math.min(3, Math.abs(targetIdx - activePage));
+    topBytePopover.classList.remove('show');
+
+    for (let k = 0; k < leavesCount; k++) {
+      const leaf = bookPage.cloneNode(true);
+      leaf.removeAttribute('id');
+      leaf.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      leaf.classList.add('leaf', dirClass);
+      leaf.style.animationDelay = `${k * 65}ms`;
+      leaf.style.zIndex = String(10 - k);
+      bookShell.appendChild(leaf);
+      setTimeout(() => leaf.remove(), 750 + k * 65);
+    }
+
+    activePage = targetIdx;
+    renderPage();
+  }
+
+  function renderPage() {
+    const m = modules[activeModule];
+    const lessonCount = m.pages.length;
+    const totalSteps = lessonCount + 1;
+    const isQuiz = activePage === lessonCount;
+    const seen = seenPages[activeModule];
+    seen.add(activePage);
+
+    // Update Top Navigation Bar Pills
+    readerModPill.textContent = `MODULE 0${activeModule + 1} · ${m.title.toUpperCase()}`;
+    readerPagePill.textContent = isQuiz ? `Quiz · ${totalSteps} of ${totalSteps}` : `Page ${activePage + 1} of ${totalSteps}`;
+
+    // Update Left Fixed TOC Sidebar
+    tocBadge.textContent = `MODULE 0${activeModule + 1}`;
+    tocTitle.textContent = m.title;
+    tocProgLabel.textContent = `${seen.size} / ${totalSteps}`;
+    tocProgBar.style.width = `${Math.round((seen.size / totalSteps) * 100)}%`;
+
+    const lessonBtns = m.pages
+      .map((p, idx) => {
+        const isCur = idx === activePage;
+        const isDone = !isCur && seen.has(idx);
+        return `<button type="button" data-i="${idx}" class="${isCur ? 'active' : isDone ? 'done' : ''}">
+          <span class="n">${isDone ? '✓' : idx + 1}</span>
+          <span>${p.topic}</span>
+        </button>`;
+      })
+      .join('');
+
+    const qDone = quizStates[activeModule].done;
+    const quizBtn = `<button type="button" data-i="${lessonCount}" class="quiz-toc ${isQuiz ? 'active' : qDone ? 'done' : ''}">
+      <span class="n">${qDone ? '★' : '🏆'}</span>
+      <span>Module Quiz</span>
+    </button>`;
+
+    tocList.innerHTML = lessonBtns + quizBtn;
+    tocList.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => goToPage(Number(b.dataset.i)));
+    });
+    tocList.querySelector('button.active')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+    // Update Book Header, Content & Footer
+    bookFooterMod.textContent = `COMPUTER WORLD · MODULE 0${activeModule + 1}`;
+    pageNumber.textContent = isQuiz ? 'QUIZ' : String(activePage + 1).padStart(2, '0');
+    content.scrollTop = 0;
+
+    if (!isQuiz) {
+      const p = m.pages[activePage];
+      topicLabel.textContent = `TOPIC 0${activePage + 1} · ${p.topic.toUpperCase()}`;
+      topicIcon.textContent = p.icon;
+      content.innerHTML = p.html;
+
+      prevBtn.disabled = activePage === 0;
+      nextBtn.textContent = activePage === lessonCount - 1 ? 'Module Quiz 🏆' : 'Next →';
+    } else {
+      renderModuleQuiz();
+      prevBtn.disabled = false;
+      nextBtn.textContent = activeModule < modules.length - 1 ? 'Next Module →' : 'Finish ✓';
+    }
+
+    // Render Interactive Flipping Page Dots
+    dotsWrap.innerHTML = '';
+    for (let i = 0; i < totalSteps; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      const dotIsQuiz = i === lessonCount;
+      b.className = `page-dot ${dotIsQuiz ? 'quiz-dot' : ''} ${i === activePage ? 'active' : ''}`;
+      b.setAttribute('aria-label', dotIsQuiz ? 'Go to Module Quiz' : `Go to page ${i + 1}`);
+      b.addEventListener('click', () => goToPage(i));
+      dotsWrap.appendChild(b);
+    }
+  }
+
+  /* =========================================================
+     4. INTEGRATED MODULE QUIZ ON FINAL PAGE OF EACH BOOK
+     ========================================================= */
+  function renderModuleQuiz() {
+    const m = modules[activeModule];
+    const qs = m.quiz;
+    const s = quizStates[activeModule];
+    const n = qs.length;
+
+    topicLabel.textContent = `MODULE 0${activeModule + 1} · MODULE QUIZ`;
+    topicIcon.textContent = '🏆';
+
+    if (s.done) {
+      const score = s.a.filter((ans, idx) => ans === qs[idx][2]).length;
+      const pct = Math.round((score / n) * 100);
+      const msg =
+        pct === 100
+          ? 'Amazing! You are a computer explorer! 🚀'
+          : pct >= 50
+            ? 'Great effort! 🌟'
+            : 'Good try! Read the module again 📖';
+
+      content.innerHTML = `
+        <div class="qz-result">
+          <div class="ring" style="--p:${pct}"><b>${score}/${n}</b></div>
+          <h3>${msg}</h3>
+          <div class="qz-review">
+            ${qs
+              .map((q, idx) => {
+                const ok = s.a[idx] === q[2];
+                return `<div class="${ok ? 'ok' : 'no'}">
+                  <span>${ok ? '✓' : '✗'}</span>
+                  <div><b>${q[0]}</b><small>Answer: ${q[1][q[2]]}</small></div>
+                </div>`;
+              })
+              .join('')}
+          </div>
+          <div class="qz-actions">
+            <button type="button" class="page-button" data-qact="retry">↻ Try again</button>
+            <button type="button" class="page-button" data-qact="modules">← All modules</button>
+            ${
+              activeModule < modules.length - 1
+                ? `<button type="button" class="primary-button" data-qact="nextmod">Next module →</button>`
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    } else {
+      const q = qs[s.i];
+      const pk = s.a[s.i];
+      const answered = pk !== undefined;
+      content.innerHTML = `
+        <div class="qz-head">
+          <span>QUESTION ${s.i + 1} OF ${n}</span>
+          <span>${m.icon} ${m.title.toUpperCase()}</span>
+        </div>
+        <div class="qz-bar"><i style="width:${((s.i + (answered ? 1 : 0)) / n) * 100}%"></i></div>
+        <h3 class="qz-q">${q[0]}</h3>
+        <div class="qz-opts">
+          ${q[1]
+            .map(
+              (opt, idx) =>
+                `<button type="button" class="qz-opt ${
+                  answered ? (idx === q[2] ? 'ok' : idx === pk ? 'no' : '') : ''
+                }" data-o="${idx}" ${answered ? 'disabled' : ''}><span>${LETTERS[idx]}</span>${opt}</button>`
+            )
+            .join('')}
+        </div>
+        ${
+          answered
+            ? `<div class="qz-fb ${pk === q[2] ? 'ok' : 'no'}"><b>${
+                pk === q[2] ? 'Correct! ⭐' : 'Good try!'
+              }</b> ${q[3]}</div>
+              <div class="qz-actions"><button type="button" class="primary-button" data-qact="next">${
+                s.i === n - 1 ? 'See my score 🏆' : 'Next question →'
+              }</button></div>`
+            : ''
+        }
+      `;
+    }
+  }
+
+  content.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const m = modules[activeModule];
+    const s = quizStates[activeModule];
+
+    if (b.dataset.o !== undefined && s.a[s.i] === undefined) {
+      s.a[s.i] = Number(b.dataset.o);
+      renderModuleQuiz();
+    } else if (b.dataset.qact === 'next') {
+      if (s.i < m.quiz.length - 1) s.i++;
+      else s.done = true;
+      renderPage();
+    } else if (b.dataset.qact === 'retry') {
+      quizStates[activeModule] = { i: 0, a: [], done: false };
+      renderPage();
+    } else if (b.dataset.qact === 'modules') {
+      closeModule();
+    } else if (b.dataset.qact === 'nextmod') {
+      openModule((activeModule + 1) % modules.length);
+    }
+  });
+
+  /* =========================================================
+     5. TOP-RIGHT BYTE COMPANION (Pops Up Random Topic Tips on Click)
+     ========================================================= */
+  function showTopByteTip(e) {
+    e?.stopPropagation();
+    const m = modules[activeModule];
+    const isQuiz = activePage === m.pages.length;
+    const currentTopic = isQuiz ? `Module ${activeModule + 1} Quiz` : m.pages[activePage].topic;
+
+    const tips = [
+      ...m.byteTips,
+      isQuiz
+        ? `Quiz Tip: Read each question carefully—you've got this! 🏆`
+        : `Topic "${currentTopic}": Try explaining the Key Idea in your own words! 💬`
+    ];
+
+    const chosen = tips[tipSeq % tips.length];
+    tipSeq = (tipSeq + 1 + Math.floor(Math.random() * 2)) % tips.length;
+
+    topBytePopover.textContent = chosen;
+    topBytePopover.classList.add('show');
+    clearTimeout(topPopoverTimer);
+    topPopoverTimer = setTimeout(() => topBytePopover.classList.remove('show'), 5200);
+  }
+
+  topByteBtn.addEventListener('click', showTopByteTip);
+  topByteHint.addEventListener('click', showTopByteTip);
+  topBytePopover.addEventListener('click', () => topBytePopover.classList.remove('show'));
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.top-byte-wrap')) topBytePopover.classList.remove('show');
+  });
+
+  /* =========================================================
+     6. NAVIGATION & KEYBOARD CONTROLS
+     ========================================================= */
+  grid.querySelectorAll('[data-module]').forEach((card) => {
+    const idx = Number(card.dataset.module);
+    card.addEventListener('mouseenter', () => {
+      message.textContent = [
+        'Computers are everywhere! Open Module 1 🖥️',
+        "Let's meet the parts of a computer! ⌨️",
+        'Laptops, phones and IPOS. Ready? 💻',
+        "Hardware or software? Let's find out! 🧩"
+      ][idx];
+    });
+    card.addEventListener('click', () => openModule(idx));
+  });
+
+  prevBtn.addEventListener('click', () => goToPage(activePage - 1));
+  nextBtn.addEventListener('click', () => {
+    const totalSteps = modules[activeModule].pages.length + 1;
+    if (activePage < totalSteps - 1) {
+      goToPage(activePage + 1);
+    } else if (activeModule < modules.length - 1) {
+      openModule(activeModule + 1);
+    } else {
+      closeModule();
+    }
+  });
+
+  document.getElementById('back-modules').addEventListener('click', closeModule);
+
+  document.addEventListener('keydown', (e) => {
+    if (room.hidden) return;
+    if (e.key === 'ArrowRight') goToPage(activePage + 1);
+    if (e.key === 'ArrowLeft') goToPage(activePage - 1);
+    if (e.key === 'Escape') closeModule();
+  });
+})();
+</script>
+</body>
+</html>
